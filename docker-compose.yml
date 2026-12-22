@@ -393,6 +393,31 @@ services:
       - 127.0.0.1:8191:8000
     restart: unless-stopped
 
+  skylark:
+    # Internet radio for the house: relays stations to every device, pause &
+    # rewind, track log (Send to Magpie), recordings + podcast feed, casting
+    # (private image: same GHCR login as Packrat).
+    image: ghcr.io/stuevansuk/skylark:latest
+    container_name: skylark
+    # Host networking: Sonos/DLNA speakers are found by SSDP multicast and
+    # fetch the stream from the NAS's real address. Web UI on :7373.
+    network_mode: host
+    env_file:
+      # SKYLARK_PASSWORD=... lives only on the NAS (this repo is public).
+      - /share/Container/skylark/skylark.env
+    environment:
+      - PUID=0
+      - PGID=0
+      - UMASK=002
+      - TZ=Europe/London
+      - SKYLARK_LISTEN=:7373
+    volumes:
+      - /share/Container/skylark:/config
+      # Recorded shows (also served by the podcast feed). Create the folder
+      # first, or Docker makes a plain folder on the system volume.
+      - /share/Media/Radio:/recordings
+    restart: unless-stopped
+
   trackscope:
     # TEMPORARY: track analysis demo for a friend to try (private image:
     # same GHCR login as Packrat). Stateless, all analysis runs in the
