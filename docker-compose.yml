@@ -308,7 +308,10 @@ services:
     restart: unless-stopped
 
   webtop:
-    image: lscr.io/linuxserver/webtop:alpine-kde
+    # Pinned to the last build with Mesa 26.1.6. Mesa 26.3.0-26.3.2 breaks Intel
+    # GPUs (black screen, EGLImageCreationFailed); go back to :alpine-kde once
+    # it ships Mesa 26.3.3 or later.
+    image: lscr.io/linuxserver/webtop:alpine-kde-6cc4bf64-ls159
     container_name: webtop
     security_opt:
       - seccomp:unconfined
@@ -321,12 +324,10 @@ services:
       - TZ=Europe/London
       - TITLE=Shredtop
       - PIXELFLUX_WAYLAND=true
-      # Encode and draw on the CPU: the GPU path gives a black screen on this NAS
-      # (github.com/linuxserver/docker-webtop/issues/453). /dev/dri is left out
-      # of this service for the same reason.
-      - SELKIES_USE_CPU=true
     volumes:
       - /share/Container/webtop-selkie:/config
+    devices:
+      - /dev/dri:/dev/dri
     shm_size: "1gb"
     restart: unless-stopped
 
