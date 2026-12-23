@@ -321,6 +321,9 @@ services:
       - TZ=Europe/London
       - TITLE=Shredtop
       - PIXELFLUX_WAYLAND=true
+      # Encode video on the CPU: GPU encoding gives a black screen on some Intel
+      # chips (github.com/linuxserver/docker-webtop/issues/453).
+      - SELKIES_USE_CPU=true
     volumes:
       - /share/Container/webtop-selkie:/config
     devices:
