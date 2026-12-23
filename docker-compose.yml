@@ -305,6 +305,7 @@ services:
       - TZ=Europe/London
     volumes:
       - ./homepage:/app/config
+      - ./homepage/images:/app/public/images:ro
     restart: unless-stopped
 
   webtop:

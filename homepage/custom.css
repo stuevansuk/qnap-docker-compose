@@ -1,0 +1,81 @@
+/* Colour tiles. Each tile's colour is picked to suit its logo.
+   New app: add it to services.yaml with an id, then one line under "Tiles". */
+
+/* Tiles: --tile is the background, --ink the text */
+#tile-plex { --tile: #f0b323; --ink: #241a00; }
+#tile-overseerr { --tile: #2f2377; --ink: #fff; }
+#tile-skylark { --tile: #ff8a70; --ink: #2b0d1c; }
+#tile-packrat { --tile: #0f1216; --ink: #fff; }
+#tile-magpie { --tile: #27c4dc; --ink: #04242b; }
+#tile-sabnzbd { --tile: #ffe7a0; --ink: #2b2000; }
+#tile-deluge { --tile: #0d2f63; --ink: #fff; }
+#tile-pyload { --tile: #bfe0c6; --ink: #10291a; }
+#tile-iplayer { --tile: #4a1030; --ink: #fff; }
+#tile-sonarr { --tile: #0f5a73; --ink: #fff; }
+#tile-radarr { --tile: #ffd977; --ink: #2b2000; }
+#tile-prowlarr { --tile: #ffc49a; --ink: #331400; }
+#tile-nas { --tile: #dbe3f7; --ink: #131c3d; }
+#tile-unifi { --tile: #0559c9; --ink: #fff; }
+#tile-uptime { --tile: #12472f; --ink: #fff; }
+#tile-webtop { --tile: #324a5e; --ink: #fff; }
+#tile-changedetection { --tile: #dfe5ff; --ink: #141d4a; }
+#tile-trackscope { --tile: #7a3fd1; --ink: #fff; }
+#tile-tinfoil { --tile: #c3c9d1; --ink: #1c2127; }
+
+/* Page */
+:root { --gap: 14px; }
+html, body, #page_wrapper, #inner_wrapper { background-color: #232a3d !important; }
+#page_container, #information-widgets, #layout-groups { width: 100%; max-width: 1320px; margin-inline: auto; }
+#information-widgets { padding: 28px 24px 0; margin-block: 0; }
+#layout-groups { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px var(--gap); padding: 20px 24px 40px; margin-block: 0; }
+#footer { display: none; }
+
+/* Sections */
+.services-group { grid-column: 1 / -1; padding: 0; }
+.services-group:nth-child(3), .services-group:nth-child(4) { grid-column: span 3; }
+.service-group-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.services-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); margin-top: 12px; }
+.services-group:nth-child(1) .services-list,
+.services-group:nth-child(3) .services-list,
+.services-group:nth-child(4) .services-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Tile */
+.service-card { height: 100%; margin: 0; padding: 0; border-radius: 18px; box-shadow: none; background-color: var(--tile, #3a4460) !important; color: var(--ink, #fff) !important; }
+.service-title { flex-direction: column; height: 100%; }
+.service-icon { width: 100%; height: 128px; padding-top: 22px; }
+.service-icon > * { width: 92px !important; height: 92px !important; transition: transform 160ms ease-out; }
+.service-icon > div { background: var(--ink, #fff) !important; }
+.service-title-text { align-items: flex-end; }
+.service-title-text::after { content: ""; position: absolute; inset: 0; z-index: 20; }
+.service-name { padding: 12px 16px 16px; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.service-description { margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 1.35; color: inherit !important; opacity: 0.82; }
+#tile-packrat img, #tile-skylark img { border-radius: 20px; }
+/* These two have a lot of empty space around the logo */
+#tile-packrat .service-icon, #tile-unifi .service-icon { padding-top: 6px; }
+#tile-packrat .service-icon > *, #tile-unifi .service-icon > * { width: 124px !important; height: 124px !important; }
+.service-card:hover .service-icon > * { transform: scale(1.08); }
+.service-card:has(a:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.service-card a { outline: none; }
+
+/* The first section: wide tiles, logo beside the name */
+.services-group:nth-child(1) .service-title { flex-direction: row-reverse; min-height: 208px; }
+.services-group:nth-child(1) .service-icon { width: 176px; height: auto; padding: 0 20px 0 0; }
+.services-group:nth-child(1) .service-icon > * { width: 144px !important; height: 144px !important; }
+.services-group:nth-child(1) .service-name { padding: 20px 8px 22px 24px; font-size: 28px; letter-spacing: -0.02em; }
+.services-group:nth-child(1) .service-description { font-size: 15px; letter-spacing: 0; }
+.services-group:nth-child(1) img { border-radius: 30px; }
+
+@media (max-width: 1000px) {
+  .services-group:nth-child(n) { grid-column: 1 / -1; }
+  .services-group:nth-child(n) .services-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .services-group:nth-child(1) .services-list { grid-template-columns: minmax(0, 1fr); }
+  .services-group:nth-child(1) .service-title { min-height: 148px; }
+  .services-group:nth-child(1) .service-icon > * { width: 108px !important; height: 108px !important; }
+}
+@media (max-width: 560px) {
+  #information-widgets, #layout-groups { padding-inline: 16px; }
+  .services-group:nth-child(n+2) .services-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-icon > * { transition: none; }
+}

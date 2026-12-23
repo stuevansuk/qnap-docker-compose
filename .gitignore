@@ -11,3 +11,6 @@
 !caddy/
 !caddy/Dockerfile
 !homepage/
+!homepage/custom.css
+!homepage/images/
+!homepage/images/*.png

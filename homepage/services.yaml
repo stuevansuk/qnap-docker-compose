@@ -1,62 +1,101 @@
 ---
-- Media:
+- Watch and listen:
     - Plex:
+        id: tile-plex
         href: https://plex.home.evansuk.io
-        icon: plex.png
+        icon: plex.svg
+        description: Films, TV and photos
     - Overseerr:
+        id: tile-overseerr
         href: https://overseerr.home.evansuk.io
-        icon: overseerr.png
+        icon: overseerr.svg
+        description: Request films or TV
     - Skylark:
+        id: tile-skylark
         href: https://skylark.home.evansuk.io
-        icon: mdi-radio
-- Library:
-    - Sonarr:
-        href: https://sonarr.home.evansuk.io
-        icon: sonarr.png
-    - Radarr:
-        href: https://radarr.home.evansuk.io
-        icon: radarr.png
-    - Prowlarr:
-        href: https://prowlarr.home.evansuk.io
-        icon: prowlarr.png
+        icon: /images/skylark.png
+        description: Internet radio
 - Downloads:
-    - SABnzbd:
-        href: https://sabnzbd.home.evansuk.io
-        icon: sabnzbd.png
-    - Deluge:
-        href: https://deluge.home.evansuk.io
-        icon: deluge.png
-    - pyLoad:
-        href: https://pyload.home.evansuk.io
-        icon: pyload.png
     - Packrat:
+        id: tile-packrat
         href: https://packrat.home.evansuk.io
-        icon: mdi-download-network
+        icon: /images/packrat.png
+        description: IRC and XDCC
     - Magpie:
+        id: tile-magpie
         href: https://magpie.home.evansuk.io
-        icon: mdi-music
+        icon: /images/magpie.png
+        description: Soulseek music
+    - SABnzbd:
+        id: tile-sabnzbd
+        href: https://sabnzbd.home.evansuk.io
+        icon: sabnzbd.svg
+        description: Usenet
+    - Deluge:
+        id: tile-deluge
+        href: https://deluge.home.evansuk.io
+        icon: deluge.svg
+        description: Torrents over VPN
+    - pyLoad:
+        id: tile-pyload
+        href: https://pyload.home.evansuk.io
+        icon: pyload.svg
+        description: Direct downloads
     - get_iplayer:
+        id: tile-iplayer
         href: https://iplayer.home.evansuk.io
-        icon: mdi-television-play
-    - Tinfoil Hat:
-        href: https://tinfoil.home.evansuk.io
-        icon: mdi-gamepad-variant
-- System:
+        icon: get-iplayer.svg
+        description: BBC iPlayer
+- Films and TV:
+    - Sonarr:
+        id: tile-sonarr
+        href: https://sonarr.home.evansuk.io
+        icon: sonarr.svg
+        description: TV series
+    - Radarr:
+        id: tile-radarr
+        href: https://radarr.home.evansuk.io
+        icon: radarr.svg
+        description: Films
+    - Prowlarr:
+        id: tile-prowlarr
+        href: https://prowlarr.home.evansuk.io
+        icon: prowlarr.svg
+        description: Search sources
+- Network:
     - NAS:
+        id: tile-nas
         href: https://nas.home.evansuk.io
-        icon: qnap.png
+        icon: qnap.svg
+        description: QNAP admin
     - UniFi:
+        id: tile-unifi
         href: https://unifi.home.evansuk.io
-        icon: unifi.png
+        icon: unifi.svg
+        description: Wi-Fi and network
     - Uptime Kuma:
+        id: tile-uptime
         href: https://uptime.home.evansuk.io
-        icon: uptime-kuma.png
+        icon: uptime-kuma.svg
+        description: What's up or down
+- Tools:
     - Webtop:
+        id: tile-webtop
         href: https://webtop.home.evansuk.io
         icon: webtop.png
+        description: Desktop in a browser
     - changedetection:
+        id: tile-changedetection
         href: https://changedetection.home.evansuk.io
-        icon: changedetection.png
+        icon: changedetection.svg
+        description: Web page changes
     - Trackscope:
+        id: tile-trackscope
         href: https://trackscope.home.evansuk.io
         icon: mdi-waveform
+        description: Track analysis
+    - Tinfoil Hat:
+        id: tile-tinfoil
+        href: https://tinfoil.home.evansuk.io
+        icon: mdi-gamepad-variant
+        description: Switch library

@@ -1,4 +1,25 @@
 ---
 title: Home
 theme: dark
+color: slate
 target: _self
+headerStyle: clean
+hideVersion: true
+disableCollapse: true
+# Section order. custom.css sets the grid, using this same order.
+layout:
+  Watch and listen:
+    style: row
+    columns: 3
+  Downloads:
+    style: row
+    columns: 6
+  Films and TV:
+    style: row
+    columns: 3
+  Network:
+    style: row
+    columns: 3
+  Tools:
+    style: row
+    columns: 6
