@@ -1,0 +1,62 @@
+---
+- Media:
+    - Plex:
+        href: https://plex.home.evansuk.io
+        icon: plex.png
+    - Overseerr:
+        href: https://overseerr.home.evansuk.io
+        icon: overseerr.png
+    - Skylark:
+        href: https://skylark.home.evansuk.io
+        icon: mdi-radio
+- Library:
+    - Sonarr:
+        href: https://sonarr.home.evansuk.io
+        icon: sonarr.png
+    - Radarr:
+        href: https://radarr.home.evansuk.io
+        icon: radarr.png
+    - Prowlarr:
+        href: https://prowlarr.home.evansuk.io
+        icon: prowlarr.png
+- Downloads:
+    - SABnzbd:
+        href: https://sabnzbd.home.evansuk.io
+        icon: sabnzbd.png
+    - Deluge:
+        href: https://deluge.home.evansuk.io
+        icon: deluge.png
+    - pyLoad:
+        href: https://pyload.home.evansuk.io
+        icon: pyload.png
+    - Packrat:
+        href: https://packrat.home.evansuk.io
+        icon: mdi-download-network
+    - Magpie:
+        href: https://magpie.home.evansuk.io
+        icon: mdi-music
+    - get_iplayer:
+        href: https://iplayer.home.evansuk.io
+        icon: mdi-television-play
+    - Tinfoil Hat:
+        href: https://tinfoil.home.evansuk.io
+        icon: mdi-gamepad-variant
+- System:
+    - NAS:
+        href: https://nas.home.evansuk.io
+        icon: qnap.png
+    - UniFi:
+        href: https://unifi.home.evansuk.io
+        icon: unifi.png
+    - Uptime Kuma:
+        href: https://uptime.home.evansuk.io
+        icon: uptime-kuma.png
+    - Webtop:
+        href: https://webtop.home.evansuk.io
+        icon: webtop.png
+    - changedetection:
+        href: https://changedetection.home.evansuk.io
+        icon: changedetection.png
+    - Trackscope:
+        href: https://trackscope.home.evansuk.io
+        icon: mdi-waveform

@@ -1,0 +1,140 @@
+# https://<app>.home.evansuk.io for every app; dashboard at https://home.evansuk.io
+# Certificates use a DNS challenge, so no router ports need opening.
+
+(dnsimple_tls) {
+	tls {
+		dns dnsimple {$DNSIMPLE_API_ACCESS_TOKEN}
+		resolvers 1.1.1.1 8.8.8.8
+	}
+}
+
+# LAN and Tailscale only, even if a router port is ever forwarded here.
+# Must stay a handle block: a bare "abort" would run after the app handles.
+(lan_only) {
+	@outside not remote_ip private_ranges 100.64.0.0/10
+	handle @outside {
+		abort
+	}
+}
+
+webtop.evansuk.io {
+	import dnsimple_tls
+	import lan_only
+	reverse_proxy webtop:3000
+}
+
+home.evansuk.io, *.home.evansuk.io {
+	import dnsimple_tls
+	import lan_only
+
+	@homepage host home.evansuk.io
+	handle @homepage {
+		reverse_proxy homepage:3000
+	}
+
+	@radarr host radarr.home.evansuk.io
+	handle @radarr {
+		reverse_proxy radarr:7878
+	}
+
+	@sonarr host sonarr.home.evansuk.io
+	handle @sonarr {
+		reverse_proxy sonarr:8989
+	}
+
+	@overseerr host overseerr.home.evansuk.io
+	handle @overseerr {
+		reverse_proxy overseerr:5055
+	}
+
+	@prowlarr host prowlarr.home.evansuk.io
+	handle @prowlarr {
+		reverse_proxy prowlarr:9696
+	}
+
+	@sabnzbd host sabnzbd.home.evansuk.io
+	handle @sabnzbd {
+		reverse_proxy sabnzbd:8080
+	}
+
+	@pyload host pyload.home.evansuk.io
+	handle @pyload {
+		reverse_proxy pyload-ng:8000
+	}
+
+	@iplayer host iplayer.home.evansuk.io
+	handle @iplayer {
+		reverse_proxy get_iplayer:1935
+	}
+
+	@changedetection host changedetection.home.evansuk.io
+	handle @changedetection {
+		reverse_proxy changedetection:5000
+	}
+
+	@uptime host uptime.home.evansuk.io
+	handle @uptime {
+		reverse_proxy uptime-kuma:3001
+	}
+
+	@webtop host webtop.home.evansuk.io
+	handle @webtop {
+		reverse_proxy webtop:3000
+	}
+
+	@tinfoil host tinfoil.home.evansuk.io
+	handle @tinfoil {
+		reverse_proxy tinfoil-hat:80
+	}
+
+	@trackscope host trackscope.home.evansuk.io
+	handle @trackscope {
+		reverse_proxy trackscope:3010
+	}
+
+	# Deluge shares gluetun's network.
+	@deluge host deluge.home.evansuk.io
+	handle @deluge {
+		reverse_proxy gluetun:8112
+	}
+
+	# UniFi only speaks HTTPS, with a self-signed certificate.
+	@unifi host unifi.home.evansuk.io
+	handle @unifi {
+		reverse_proxy https://unifi-network-application:8443 {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+
+	# Host-networked apps, and the NAS admin page.
+	@plex host plex.home.evansuk.io
+	handle @plex {
+		reverse_proxy host.docker.internal:32400
+	}
+
+	@packrat host packrat.home.evansuk.io
+	handle @packrat {
+		reverse_proxy host.docker.internal:7171
+	}
+
+	@magpie host magpie.home.evansuk.io
+	handle @magpie {
+		reverse_proxy host.docker.internal:7272
+	}
+
+	@skylark host skylark.home.evansuk.io
+	handle @skylark {
+		reverse_proxy host.docker.internal:7373
+	}
+
+	@nas host nas.home.evansuk.io
+	handle @nas {
+		reverse_proxy host.docker.internal:8082
+	}
+
+	handle {
+		respond "No such app" 404
+	}
+}

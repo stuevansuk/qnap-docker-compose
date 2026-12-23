@@ -275,18 +275,36 @@ services:
       - 8085:8080
     restart: unless-stopped
   
-  caddy-webtop:
-    image: caddy:latest
-    container_name: caddy-webtop
+  caddy:
+    # Reverse proxy: https://<app>.home.evansuk.io (routes in caddy/Caddyfile).
+    # caddy.env lives only on the NAS (this repo is public):
+    # DNSIMPLE_API_ACCESS_TOKEN=<account token>
+    build: ./caddy
+    container_name: caddy
     ports:
-      - 3080:80
+      - 80:80
+      - 443:443
+      - 3080:80 # old webtop ports
       - 3443:443
+    env_file:
+      - /share/Container/caddy/caddy.env
+    extra_hosts:
+      - host.docker.internal:host-gateway # for host-networked apps
     volumes:
-      - /share/Container/caddy-webtop/Caddyfile:/etc/caddy/Caddyfile
-      - /share/Container/caddy-webtop/data:/data
-      - /share/Container/caddy-webtop/config:/config
-    depends_on:
-      - webtop
+      - ./caddy:/etc/caddy:ro
+      - /share/Container/caddy/data:/data
+      - /share/Container/caddy/config:/config
+    restart: unless-stopped
+
+  homepage:
+    # Dashboard at https://home.evansuk.io (tiles in homepage/services.yaml).
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=home.evansuk.io
+      - TZ=Europe/London
+    volumes:
+      - ./homepage:/app/config
     restart: unless-stopped
 
   webtop:

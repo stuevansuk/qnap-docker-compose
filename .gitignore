@@ -7,3 +7,7 @@
 !retiredservices/
 !.env
 
+!caddy/Caddyfile
+!caddy/
+!caddy/Dockerfile
+!homepage/
