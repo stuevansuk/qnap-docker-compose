@@ -312,6 +312,9 @@ services:
     container_name: webtop
     security_opt:
       - seccomp:unconfined
+    env_file:
+      # CUSTOM_USER and PASSWORD for the web login; lives only on the NAS.
+      - /share/Container/webtop-selkie/webtop.env
     environment:
       - PUID=0
       - PGID=0

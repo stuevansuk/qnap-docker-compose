@@ -9,9 +9,11 @@
 }
 
 # LAN and Tailscale only, even if a router port is ever forwarded here.
+# Docker's own ranges are left out on purpose: if Docker hides the real client
+# address, requests are refused rather than trusted.
 # Must stay a handle block: a bare "abort" would run after the app handles.
 (lan_only) {
-	@outside not remote_ip private_ranges 100.64.0.0/10
+	@outside not remote_ip 192.168.1.0/24 100.64.0.0/10
 	handle @outside {
 		abort
 	}
