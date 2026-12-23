@@ -321,13 +321,12 @@ services:
       - TZ=Europe/London
       - TITLE=Shredtop
       - PIXELFLUX_WAYLAND=true
-      # Encode video on the CPU: GPU encoding gives a black screen on some Intel
-      # chips (github.com/linuxserver/docker-webtop/issues/453).
+      # Encode and draw on the CPU: the GPU path gives a black screen on this NAS
+      # (github.com/linuxserver/docker-webtop/issues/453). /dev/dri is left out
+      # of this service for the same reason.
       - SELKIES_USE_CPU=true
     volumes:
       - /share/Container/webtop-selkie:/config
-    devices:
-      - /dev/dri:/dev/dri
     shm_size: "1gb"
     restart: unless-stopped
 
