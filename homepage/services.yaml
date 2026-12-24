@@ -3,99 +3,99 @@
     - Plex:
         id: tile-plex
         href: https://plex.home.evansuk.io
-        icon: plex.svg
+        icon: /images/pixel-plex.png
         description: Films, TV and photos
     - Overseerr:
         id: tile-overseerr
         href: https://overseerr.home.evansuk.io
-        icon: overseerr.svg
+        icon: /images/pixel-overseerr.png
         description: Request films or TV
     - Skylark:
         id: tile-skylark
         href: https://skylark.home.evansuk.io
-        icon: /images/skylark.png
+        icon: /images/pixel-skylark.png
         description: Internet radio
 - Downloads:
     - Packrat:
         id: tile-packrat
         href: https://packrat.home.evansuk.io
-        icon: /images/packrat.png
+        icon: /images/pixel-packrat.png
         description: IRC and XDCC
     - Magpie:
         id: tile-magpie
         href: https://magpie.home.evansuk.io
-        icon: /images/magpie.png
+        icon: /images/pixel-magpie.png
         description: Soulseek music
     - SABnzbd:
         id: tile-sabnzbd
         href: https://sabnzbd.home.evansuk.io
-        icon: sabnzbd.svg
+        icon: /images/pixel-sabnzbd.png
         description: Usenet
     - Deluge:
         id: tile-deluge
         href: https://deluge.home.evansuk.io
-        icon: deluge.svg
+        icon: /images/pixel-deluge.png
         description: Torrents over VPN
     - pyLoad:
         id: tile-pyload
         href: https://pyload.home.evansuk.io
-        icon: pyload.svg
+        icon: /images/pixel-pyload.png
         description: Direct downloads
     - get_iplayer:
         id: tile-iplayer
         href: https://iplayer.home.evansuk.io
-        icon: get-iplayer.svg
+        icon: /images/pixel-iplayer.png
         description: BBC iPlayer
 - Films and TV:
     - Sonarr:
         id: tile-sonarr
         href: https://sonarr.home.evansuk.io
-        icon: sonarr.svg
+        icon: /images/pixel-sonarr.png
         description: TV series
     - Radarr:
         id: tile-radarr
         href: https://radarr.home.evansuk.io
-        icon: radarr.svg
+        icon: /images/pixel-radarr.png
         description: Films
     - Prowlarr:
         id: tile-prowlarr
         href: https://prowlarr.home.evansuk.io
-        icon: prowlarr.svg
+        icon: /images/pixel-prowlarr.png
         description: Search sources
 - Network:
     - NAS:
         id: tile-nas
         href: https://nas.home.evansuk.io
-        icon: qnap.svg
+        icon: /images/pixel-nas.png
         description: QNAP admin
     - UniFi:
         id: tile-unifi
         href: https://unifi.home.evansuk.io
-        icon: unifi.svg
+        icon: /images/pixel-unifi.png
         description: Wi-Fi and network
     - Uptime Kuma:
         id: tile-uptime
         href: https://uptime.home.evansuk.io
-        icon: uptime-kuma.svg
+        icon: /images/pixel-uptime.png
         description: What's up or down
 - Tools:
     - Webtop:
         id: tile-webtop
         href: https://webtop.home.evansuk.io
-        icon: webtop.png
+        icon: /images/pixel-webtop.png
         description: Desktop in a browser
     - changedetection:
         id: tile-changedetection
         href: https://changedetection.home.evansuk.io
-        icon: changedetection.svg
+        icon: /images/pixel-changedetection.png
         description: Web page changes
     - Trackscope:
         id: tile-trackscope
         href: https://trackscope.home.evansuk.io
-        icon: mdi-waveform
+        icon: /images/pixel-trackscope.png
         description: Track analysis
     - Tinfoil Hat:
         id: tile-tinfoil
         href: https://tinfoil.home.evansuk.io
-        icon: mdi-gamepad-variant
+        icon: /images/pixel-tinfoil.png
         description: Switch library
